@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Build & Test (macOS Apple Silicon)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Swift toolchain
+        run: |
+          sw_vers
+          uname -m
+          swift --version
+
+      - name: Build Synora
+        run: swift build -v
+
+      - name: Run automated tests
+        run: swift test --parallel
+
+      - name: Verify app bundle packaging
+        run: |
+          chmod +x scripts/build-app.sh
+          ./scripts/build-app.sh --skip-sign
+          test -f build/Synora.app/Contents/MacOS/Synora
+          test -f build/Synora.app/Contents/Info.plist

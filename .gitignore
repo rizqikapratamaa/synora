@@ -1,0 +1,37 @@
+# Swift Package Manager & Xcode
+.build/
+.swiftpm/
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+Package.resolved
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Local databases, logs, and secrets (never commit)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.log
+.env
+.env.*
+*.pem
+*.p12
+*.mobileprovision
+
+# Packaged release artifacts
+*.dmg
+*.zip
+*.app/
